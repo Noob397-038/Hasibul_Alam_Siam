@@ -5,10 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hasibul Siam portfolio</title>
 <meta name="claude:search" content="Personal portfolio of a supply chain and operations professional in Dhaka who builds AI agents and automations. Editorial layout with a large headline and portrait, project cards that open galleries and a demo video, an experience timeline with proof documents, four CSCMP certificates, events, an order quantity and reorder point calculator, CV downloads and contact links. Cream paper background with terracotta accent. Other names: personal website, CV site, supply chain and AI portfolio.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans-latin-400-normal.woff2" crossorigin>
 <style>
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Mrs Saint Delafield";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/mrs-saint-delafield-latin-400-normal.woff2) format("woff2")}
 /* Layout idea: editorial poster. Giant condensed headline with the portrait tucked under it, then ruled sections. */
 :root{
   --paper:#F3EEE4; --paper-2:#EAE3D5; --ink:#141312; --ink-2:#4F4A43;
@@ -20,7 +27,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -30,7 +37,7 @@ h2,h3{text-wrap:balance}
 img{max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .rule{border:0;border-top:1px solid var(--line);margin:0 auto;width:calc(100% - 40px);max-width:1140px}
-.sec{padding-top:44px;padding-bottom:52px;scroll-margin-top:8px}
+.sec{padding-top:44px;padding-bottom:52px;scroll-margin-top:64px}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
 .sec-title{font:500 clamp(30px,4vw,44px)/1.05 var(--serif);letter-spacing:.01em;text-transform:uppercase}
 .sec-title em{display:block;font-style:normal;color:var(--accent)}
@@ -40,31 +47,62 @@ img{max-width:100%}
 .chips li{background:var(--paper-2);padding:3px 9px;font:500 12px/1.5 var(--body)}
 .badge{display:inline-block;font:700 10.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:4px 8px;border-radius:999px;align-self:flex-start}
 .badge.concept{border-color:var(--accent);color:var(--accent)}
+@media (max-width:640px){
+  .sec{padding-top:34px;padding-bottom:40px}
+  .sec-head{margin-bottom:20px}
+  input,select,textarea{font-size:16px}
+  #contact .cv a{padding:15px 18px;width:100%;text-align:center}
+  #contact li{grid-template-columns:78px 1fr}
+  #contact li a{display:inline-block;padding:6px 0}
+  dialog{max-width:100vw;width:100vw;max-height:100dvh;height:100dvh;margin:0;border:0}
+  .pd .x{position:sticky;top:8px;z-index:3;min-height:44px;padding:0 18px}
+  .pd .links a{padding:14px 16px}
+  #lb img{max-height:68dvh}
+  #lb button{padding:14px 16px}
+  #lb .bar{width:100%;justify-content:center}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="wrap top">
+<header class="top" id="top">
 <style>
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:14px;flex-wrap:wrap}
-.top .brand{display:flex;align-items:center;gap:10px}
+.top{position:sticky;top:0;z-index:60;background:rgba(243,238,228,.97);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:12px;position:relative}
+.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
 .top .brand svg{width:18px;height:18px;color:var(--accent)}
-.top nav{display:flex;gap:20px;flex-wrap:wrap}
-.top nav a{font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.top nav{display:flex;gap:20px;align-items:center}
+.top nav a{font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:12px 0}
 .top nav a:hover{color:var(--accent)}
+.top .open{text-decoration:none}
 .top .open::after{content:"\2192";color:var(--accent);font-size:15px;margin-left:8px}
+.top .open:hover{color:var(--accent)}
+.menu-btn{display:none;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border:0;padding:0 16px;min-height:44px;font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.menu-btn i{width:16px;height:10px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;position:relative;display:block}
+.menu-btn i::after{content:"";position:absolute;left:0;right:0;top:2px;border-top:2px solid currentColor}
+@media (max-width:1060px){.top .open{display:none}}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--ink);padding:6px 20px 14px;box-shadow:0 18px 30px rgba(20,19,18,.18)}
+  .top nav.show{display:flex}
+  .top nav a{padding:0;min-height:50px;display:flex;align-items:center;font-size:13px;border-bottom:1px solid var(--line)}
+  .top nav a.nav-wa{border:0;margin-top:12px;justify-content:center;background:#128C4A;color:#fff}
+}
 </style>
-<div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 1h2v8.1l5.7-5.7 1.4 1.4L14.4 10.5H23v2h-8.6l5.7 5.7-1.4 1.4-5.7-5.7V22h-2v-8.1l-5.7 5.7-1.4-1.4 5.7-5.7H1v-2h8.6L3.9 4.8l1.4-1.4L11 9.1z"/></svg><span class="eyebrow">Supply chain and AI</span></div>
-<nav aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#path">Experience</a><a href="#proof">Credentials</a><a href="#life">Events</a><a href="#lab">Lab</a><a href="#contact">Contact</a></nav>
-<span class="eyebrow open">Open to roles and an MSc in Germany</span>
+<div class="wrap topin">
+<a class="brand" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 1h2v8.1l5.7-5.7 1.4 1.4L14.4 10.5H23v2h-8.6l5.7 5.7-1.4 1.4-5.7-5.7V22h-2v-8.1l-5.7 5.7-1.4-1.4 5.7-5.7H1v-2h8.6L3.9 4.8l1.4-1.4L11 9.1z"/></svg><span class="eyebrow">Supply chain and AI</span></a>
+<button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i aria-hidden="true"></i></button>
+<nav id="site-nav" aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#path">Experience</a><a href="#proof">Credentials</a><a href="#life">Events</a><a href="#lab">Lab</a><a href="#contact">Contact</a><a class="nav-wa" href="https://wa.me/8801859929858?text=Hello%20Siam%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect%20about%20a%20supply%20chain%20or%20operations%20opportunity.%20Could%20we%20speak%20when%20it%20suits%20you%3F" target="_blank" rel="noopener">WhatsApp me</a></nav>
+<a class="eyebrow open" href="#contact">Open to roles and an MSc in Germany</a>
+</div>
 </header>
 
 <main>
 <section class="hero wrap" aria-labelledby="h-title">
 <style>
 .hero{padding-top:8px;padding-bottom:36px;position:relative}
-.hero h1{font:400 min(17.6vw,226px)/.92 var(--display);letter-spacing:-.005em;text-transform:uppercase;white-space:nowrap;margin:0 -2px 14px}
+.hero h1{font:400 min(17.6vw,226px)/.92 var(--display);letter-spacing:-.005em;text-transform:uppercase;white-space:nowrap;margin:0 -2px 14px;pointer-events:none}
 .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
 .hero .intro{padding-top:clamp(8px,2vw,28px)}
 .hero .hello{font:500 18px/1 var(--body);letter-spacing:.04em;margin-bottom:10px}
@@ -74,17 +112,48 @@ img{max-width:100%}
 .hero .blurb{max-width:46ch;color:var(--ink-2);font-size:17px}
 .hero .sign{font:400 56px/1 var(--script);margin-top:10px;transform:rotate(-3deg);transform-origin:left}
 .hero .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;padding:0;list-style:none}
-.hero .facts li{border:1px solid var(--ink);border-radius:999px;padding:5px 13px;font:700 11px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.hero .facts li{margin:0}
+.hero .facts a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:999px;padding:9px 14px;min-height:40px;font:700 11px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .15s,color .15s}
+.hero .facts a::after{content:"\2193";color:var(--accent);font-size:13px}
+.hero .facts a:hover,.hero .facts a:focus-visible{background:var(--ink);color:var(--paper)}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.wa{background:#128C4A;border-color:#128C4A;color:#fff}
+.btn.wa:hover{background:#0c6e39;border-color:#0c6e39}
+.btn svg{width:18px;height:18px;flex:none}
+.hero .status{display:none}
 .hero .portrait{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:1;margin-top:calc(-1 * clamp(6px,1.6vw,22px))}
 .hero .disc{position:absolute;inset:8% 0 0 8%;border-radius:50%;background:var(--accent)}
 .hero .photo{position:absolute;inset:0 8% 8% 0;border-radius:50%;overflow:hidden;background:var(--paper-2);border:6px solid var(--paper)}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
-.hero .badge-ring{position:absolute;right:-2%;bottom:6%;width:clamp(110px,22%,140px);aspect-ratio:1;animation:spin 28s linear infinite}
+.hero .ringlink{position:absolute;right:-2%;bottom:6%;width:clamp(110px,22%,140px);aspect-ratio:1;display:block;border-radius:50%;z-index:2}
+.hero .ringlink:hover .badge-ring{animation-play-state:paused}
+.hero .badge-ring{display:block;width:100%;height:100%;animation:spin 28s linear infinite}
 .hero .badge-ring text{font:700 10px var(--body);text-transform:uppercase;fill:var(--ink)}
 .hero .badge-ring .core{font:700 11px var(--body);letter-spacing:.06em}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:860px){.hero .grid{grid-template-columns:1fr}.hero .portrait{justify-self:start;margin-top:8px;width:min(86%,380px)}}
+@media (max-width:640px){
+  .hero{padding-top:14px;padding-bottom:28px}
+  .hero .status{display:inline-flex;align-items:center;gap:9px;min-height:40px;margin-bottom:10px;font:700 11px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--accent);color:var(--accent);padding:0 14px;border-radius:999px}
+  .hero .status::before{content:"";width:8px;height:8px;border-radius:50%;background:#128C4A;box-shadow:0 0 0 3px rgba(18,140,74,.2)}
+  .hero h1{margin-bottom:12px}
+  .hero .grid{display:flex;flex-direction:column;gap:0;align-items:stretch}
+  .hero .intro{display:contents}
+  .hero .hello{order:1;font-size:16px;margin-bottom:6px}
+  .hero .name{order:2;font-size:clamp(40px,12.6vw,56px);margin-bottom:10px}
+  .hero .role{order:3;font-size:12px;margin-bottom:0}
+  .hero .portrait{order:4;align-self:center;justify-self:auto;width:min(80%,310px);margin:18px 0 10px}
+  .hero .now{order:5;font-size:15px;margin:10px 0 10px}
+  .hero .blurb{order:6;font-size:16.5px}
+  .hero .cta{order:7;flex-direction:column;margin-top:18px}
+  .hero .cta .btn{width:100%}
+  .hero .facts{order:8;margin-top:16px}
+  .hero .sign{order:9;font-size:48px;margin-top:14px;align-self:flex-start}
+}
 </style>
+<a class="status" href="#contact">Open to roles and an MSc in Germany</a>
 <h1 id="h-title">Supply chain</h1>
 <div class="grid">
   <div class="intro">
@@ -93,18 +162,21 @@ img{max-width:100%}
     <p class="role">Supply chain &amp; operations | AI automation</p>
     <p class="now">Now: Junior Executive, Client &amp; Vendor Relations at Excellence BPO &amp; IT Solutions, Dhaka.</p>
     <p class="blurb">I coordinate clients and vendors by day, and build the AI agents and automations that take over the follow-up.</p>
-    <ul class="facts"><li>BBA Supply Chain, AIBA 2026</li><li>4 CSCMP certificates</li><li>Dhaka, remote OK</li></ul>
+    <div class="cta"><a class="btn wa" href="https://wa.me/8801859929858?text=Hello%20Siam%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect%20about%20a%20supply%20chain%20or%20operations%20opportunity.%20Could%20we%20speak%20when%20it%20suits%20you%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L5 21.5V18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 7.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>WhatsApp me</a><a class="btn" href="mailto:hasibul.alam.siam@gmail.com">Email</a><a class="btn" href="assets/docs/Syed_Hasibul_Alam_Siam_ATS_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></div>
+    <ul class="facts"><li><a href="#path">BBA Supply Chain, AIBA 2026</a></li><li><a href="#proof">4 CSCMP certificates</a></li><li><a href="#contact">Dhaka, remote OK</a></li></ul>
     <p class="sign" aria-hidden="true">Siam</p>
   </div>
   <div class="portrait">
     <div class="disc"></div>
     <div class="photo"><img src="assets/img/profile/headshot.webp" alt="Portrait of Syed Hasibul Alam Siam, bearded, in a dark shirt against a brick wall" width="1000" height="1316"></div>
-    <svg class="badge-ring" viewBox="0 0 140 140" role="img" aria-label="Open to roles and a Master's in Germany">
+    <a class="ringlink" href="#contact" aria-label="Open to roles and a Master's in Germany. Go to contact.">
+  <svg class="badge-ring" viewBox="0 0 140 140" aria-hidden="true">
       <circle cx="70" cy="70" r="68" fill="#F3EEE4" stroke="#141312" stroke-width="1"/>
       <defs><path id="ring" d="M70 70 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs>
       <text><textPath href="#ring" startOffset="0" textLength="322" lengthAdjust="spacing">Open to roles * MSc in Germany * SCM + AI * </textPath></text>
       <text class="core" x="70" y="75" text-anchor="middle">SCM + AI</text>
     </svg>
+    </a>
   </div>
 </div>
 </section>
@@ -400,6 +472,15 @@ dialog::backdrop{background:rgba(20,19,18,.68)}
 #lb button:hover{background:#F3EEE4;color:#141312}
 @media (max-width:560px){.pd{padding:18px 16px 24px}}
 </style>
+<style>
+.wa-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:0 18px;background:#128C4A;color:#fff;text-decoration:none;font:700 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.wa-fab{opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .2s,transform .2s}
+.wa-fab.on{opacity:1;pointer-events:auto;transform:none}
+.wa-fab:hover{background:#0c6e39}
+.wa-fab svg{width:22px;height:22px;flex:none}
+@media (max-width:640px){body{padding-bottom:84px}}
+</style>
+<a class="wa-fab" href="https://wa.me/8801859929858?text=Hello%20Siam%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect%20about%20a%20supply%20chain%20or%20operations%20opportunity.%20Could%20we%20speak%20when%20it%20suits%20you%3F" target="_blank" rel="noopener" aria-label="Message Siam on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L5 21.5V18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 7.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg><span>WhatsApp</span></a>
 <dialog id="pd" aria-label="Project details"></dialog>
 <dialog id="lb" aria-label="Image viewer"><div class="in"><img id="lb-img" alt=""><p id="lb-cap"></p><div class="bar"><button type="button" id="lb-prev">Previous</button><button type="button" id="lb-next">Next</button><button type="button" id="lb-close">Close</button></div></div></dialog>
 
@@ -415,9 +496,9 @@ var PROJECTS=[
   summary:"A self-hosted AI agent that gathers news, jobs and scholarships, triages mail and runs content operations, with a custom dashboard to monitor and control it.",
   body:["A self-hosted, autonomous AI agent that handles daily information gathering, monitoring, content operations and personal admin without manual intervention, paired with a custom web dashboard called The Warehouse.","Built in a few days: specified and directed by me, written by an AI coding agent under my direction, with staged rollout, automated tests and a version-controlled handover document so the system survives a rebuild."],
   points:{"What it does":["News: a curated daily digest of top stories.","Job market: scans job boards, verifies and de-duplicates direct links, matches target roles and routes by category.","Scholarships: finds and scores international opportunities and alerts on strong matches.","Supply chain and market intelligence: a daily digest of global supply chain and import and export news relevant to Bangladesh, plus a market index watch.","Content strategy and YouTube automation: scores content ideas, picks the best edited clips, cuts and schedules Shorts around high-engagement time slots.","Email triage: reads two inboxes read-only, filters noise, summarizes and flags anything urgent.","Calendar, deadlines and Drive: reminders for job and scholarship deadlines, and research filed into structured folders.","Research and self-monitoring: a weekly research paper over a 7-day cycle, daily health checks, a morning status report and encrypted backups with a verified restore."],
-   "Architecture and security":["Agent runtime: Hermes Agent, self-hosted on AWS EC2 and reachable only over a private Tailscale network, with no public exposure.","Dashboard: custom built with FastAPI and SQLite (16 sections), served over HTTPS through Tailscale.","Interfaces: Discord, Telegram, the web dashboard and on-demand chat queries.","Integrations: Gmail (read-only, OAuth), Google Calendar (read and write), Drive, the YouTube Data API and GitHub.","Security: encrypted nightly off-server backups with a tested restore, strict read-only mail scopes, code-confirmed calendar deletions and least-privilege account separation."]},
+   "Architecture and security":["Agent runtime: our own AI agent, self-hosted on AWS EC2 and reachable only over a private Tailscale network, with no public exposure.","Dashboard: custom built with FastAPI and SQLite (16 sections), served over HTTPS through Tailscale.","Interfaces: Discord, Telegram, the web dashboard and on-demand chat queries.","Integrations: Gmail (read-only, OAuth), Google Calendar (read and write), Drive, the YouTube Data API and GitHub.","Security: encrypted nightly off-server backups with a tested restore, strict read-only mail scopes, code-confirmed calendar deletions and least-privilege account separation."]},
   stat:"Status on 22 Dec 2026: calendar, tasks, newsletters and Career and Jobs were live. SCM World Intel and Market Watch were paused.",
-  stack:["Hermes Agent","AWS EC2","Tailscale","FastAPI","SQLite","Discord","Telegram","Google Workspace"],
+  stack:["Custom AI agent","AWS EC2","Tailscale","FastAPI","SQLite","Discord","Telegram","Google Workspace"],
   gallery:[G("aladdin-warehouse","01-home-launchpad","The Warehouse: Home Launchpad with calendar, book notes, tasks and newsletters"),G("aladdin-warehouse","03-career-and-jobs","Career and Jobs: roles tracked and matched by fit"),G("aladdin-warehouse","05-research-terminal","Research Terminal: a weekly research paper built over 7 days"),G("aladdin-warehouse","08-memory-world","Memory World: long-term memory shown as a star map")],
   note:"Screenshots have account names, job listings, news photos and private addresses blurred."},
 
@@ -538,7 +619,8 @@ var EVENTS=[
 
 var LINKS=[
  {label:"Email",text:"hasibul.alam.siam@gmail.com",href:"mailto:hasibul.alam.siam@gmail.com"},
- {label:"Phone",text:"+880 1859-929858",href:"tel:+8801859929858"},
+ {label:"WhatsApp",text:"Message +880 1859-929858",href:"https://wa.me/8801859929858?text=Hello%20Siam%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect%20about%20a%20supply%20chain%20or%20operations%20opportunity.%20Could%20we%20speak%20when%20it%20suits%20you%3F"},
+ {label:"Call",text:"+880 1859-929858",href:"tel:+8801859929858"},
  {label:"LinkedIn",text:"syed-hasibul-alam-siam",href:"https://www.linkedin.com/in/syed-hasibul-alam-siam-4886a4249"},
  {label:"GitHub",text:"github.com/Noob397-038",href:"https://github.com/Noob397-038"},
  {label:"YouTube",text:"Eleventh Hour",href:"https://www.youtube.com/@EleventhHour-12.5"}
@@ -581,6 +663,20 @@ function openProject(id){
 }
 $("pd").addEventListener("click",function(e){if(e.target===this)this.close()});
 
+/* Floating WhatsApp button appears after the hero */
+(function(){var f=document.querySelector(".wa-fab");function t(){f.classList.toggle("on",window.scrollY>520)}window.addEventListener("scroll",t,{passive:true});t()})();
+
+/* Mobile menu */
+(function(){
+  var b=$("menu-btn"),n=$("site-nav");
+  function set(o){n.classList.toggle("show",o);b.setAttribute("aria-expanded",o?"true":"false")}
+  b.addEventListener("click",function(e){e.stopPropagation();set(!n.classList.contains("show"))});
+  n.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
+  document.addEventListener("click",function(e){if(!e.target.closest(".top"))set(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
+  window.addEventListener("resize",function(){if(window.innerWidth>860)set(false)});
+})();
+
 /* Lightbox */
 var lbG=null,lbI=0;
 function lbShow(){var it=GROUPS[lbG][lbI];$("lb-img").src=it.src;$("lb-img").alt=it.cap;$("lb-cap").textContent=it.cap;var multi=GROUPS[lbG].length>1;$("lb-prev").style.display=multi?"":"none";$("lb-next").style.display=multi?"":"none"}
@@ -590,6 +686,7 @@ $("lb-prev").addEventListener("click",function(){lbI=(lbI-1+GROUPS[lbG].length)%
 $("lb-next").addEventListener("click",function(){lbI=(lbI+1)%GROUPS[lbG].length;lbShow()});
 $("lb-close").addEventListener("click",function(){$("lb").close()});
 $("lb").addEventListener("click",function(e){if(e.target===this)this.close()});
+(function(){var x0=null;var d=$("lb");d.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});d.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50&&GROUPS[lbG].length>1)$(dx<0?"lb-next":"lb-prev").click()},{passive:true})})();
 document.addEventListener("keydown",function(e){if(!$("lb").open)return;if(e.key==="ArrowLeft")$("lb-prev").click();if(e.key==="ArrowRight")$("lb-next").click()});
 
 /* Experience, documents, certificates, events */
@@ -642,14 +739,14 @@ function calcInventory(p){
   function niceStep(max,n){var raw=max/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
   function chart(r,c){
     var box=$("lab-chart"),W=Math.max(300,box.clientWidth-12),H=Math.round(Math.min(300,Math.max(230,W*.5)));
-    var m={l:58,r:14,t:16,b:36},iw=W-m.l-m.r,ih=H-m.t-m.b;
+    var m={l:58,r:14,t:16,b:44},iw=W-m.l-m.r,ih=H-m.t-m.b;
     var qmin=Math.max(1,c.q*.2),qmax=c.q*2.4,ymax0=c.tc(c.q)*2.2,step=niceStep(ymax0,4),ymax=Math.ceil(ymax0/step)*step;
     var X=function(q){return m.l+(q-qmin)/(qmax-qmin)*iw},Y=function(y){return m.t+ih-(y/ymax)*ih};
     var pts=function(f){var s=[],i,q;for(i=0;i<=60;i++){q=qmin+(qmax-qmin)*i/60;s.push(X(q).toFixed(1)+","+Y(Math.min(f(q),ymax*1.2)).toFixed(1))}return s.join(" ")};
     var g="",y,x;
     for(y=0;y<=ymax+1e-9;y+=step){g+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="rgba(20,19,18,.12)"/><text x="'+(m.l-8)+'" y="'+(Y(y)+4)+'" text-anchor="end" font-size="11" fill="#4F4A43">'+nf(y)+'</text>'}
     var xs=niceStep(qmax-qmin,4);
-    for(x=Math.ceil(qmin/xs)*xs;x<=qmax;x+=xs){g+='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="'+(m.t+ih)+'" y2="'+(m.t+ih+4)+'" stroke="#4F4A43"/><text x="'+X(x)+'" y="'+(H-14)+'" text-anchor="middle" font-size="11" fill="#4F4A43">'+nf(x)+'</text>'}
+    for(x=Math.ceil(qmin/xs)*xs;x<=qmax;x+=xs){g+='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="'+(m.t+ih)+'" y2="'+(m.t+ih+4)+'" stroke="#4F4A43"/><text x="'+X(x)+'" y="'+(H-22)+'" text-anchor="middle" font-size="11" fill="#4F4A43">'+nf(x)+'</text>'}
     var ex=X(c.q),ty=Y(c.tc(c.q)),lab="EOQ "+nf(c.q),anchor=ex>W*.62?"end":"start",lx=anchor==="end"?ex-8:ex+8;
     var svg='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Annual cost against order quantity. Total cost is lowest at an order quantity of '+nf(c.q)+' units, at '+nf(c.tc(c.q))+' BDT per year.">'
       +'<defs><clipPath id="clip"><rect x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+ih+'"/></clipPath></defs>'+g
@@ -658,7 +755,7 @@ function calcInventory(p){
       +'<line x1="'+ex+'" x2="'+ex+'" y1="'+m.t+'" y2="'+(m.t+ih)+'" stroke="#141312" stroke-dasharray="4 4"/>'
       +'<circle cx="'+ex+'" cy="'+ty+'" r="5" fill="#B4451F" stroke="#F3EEE4" stroke-width="2"/>'
       +'<text x="'+lx+'" y="'+(m.t+14)+'" text-anchor="'+anchor+'" font-size="12" font-weight="700" fill="#141312">'+lab+' units</text>'
-      +'<text x="'+(m.l+iw/2)+'" y="'+(H-1)+'" text-anchor="middle" font-size="11" fill="#4F4A43">Order quantity (units)</text>'
+      +'<text x="'+(m.l+iw/2)+'" y="'+(H-5)+'" text-anchor="middle" font-size="11" fill="#4F4A43">Order quantity (units)</text>'
       +'<text transform="translate(12 '+(m.t+ih/2)+') rotate(-90)" text-anchor="middle" font-size="11" fill="#4F4A43">BDT per year</text></svg>';
     box.innerHTML=svg;
   }

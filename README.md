@@ -4,7 +4,7 @@
 
 I coordinate clients and vendors by day, and build the AI agents and automations that take over the follow-up. BBA in Supply Chain Management (minor in MIS), Army IBA Sylhet, 2026. Four CSCMP professional certificates.
 
-[Portfolio](https://noob397-038.github.io/) | [LinkedIn](https://www.linkedin.com/in/syed-hasibul-alam-siam-4886a4249) | [Email](mailto:hasibul.alam.siam@gmail.com) | [YouTube: 11th Hour](https://www.youtube.com/@EleventhHour-12.5)
+[Portfolio](https://noob397-038.github.io/Hasibul_Alam_Siam/) | [LinkedIn](https://www.linkedin.com/in/syed-hasibul-alam-siam-4886a4249) | [Email](mailto:hasibul.alam.siam@gmail.com) | [YouTube: 11th Hour](https://www.youtube.com/@EleventhHour-12.5)
 
 **Now:** Junior Executive, Client & Vendor Relations at Excellence BPO & IT Solutions, Dhaka.
 **Open to:** operations and management trainee roles, and MSc programmes in Germany in AI-driven supply chain.
@@ -13,11 +13,11 @@ I coordinate clients and vendors by day, and build the AI agents and automations
 
 ## Selected work
 
-My main repositories are private. Screenshots, demos and write-ups are on the [portfolio](https://noob397-038.github.io/#work).
+My main repositories are private. Screenshots, demos and write-ups are on the [portfolio](https://noob397-038.github.io/Hasibul_Alam_Siam/#work).
 
 | Project | What it is | Stack |
 |---|---|---|
-| **Aladdin and The Warehouse** | A self-hosted AI operations agent that handles news, jobs, scholarships, mail triage and content scheduling, with a custom dashboard. Built and operated by me, written by an AI coding agent under my direction. | Hermes Agent, AWS EC2, Tailscale, FastAPI, SQLite |
+| **Aladdin and The Warehouse** | A self-hosted AI operations agent that handles news, jobs, scholarships, mail triage and content scheduling, with a custom dashboard. Built and operated by me, written by an AI coding agent under my direction. | Custom AI agent, AWS EC2, Tailscale, FastAPI, SQLite |
 | **Blu AOS** | A Linux-based operating system designed for AI agents as its primary users. I led the build at OceanBlu. In development. | Linux, AI agents |
 | **Collectra / ARCollect** | n8n workflows for accounts receivable follow-up: reminders on day 7, 14 and 21, payment confirmation and a weekly aging report. Built and tested on demo data. | n8n, Google Sheets, Gmail, Telegram |
 | **OceanBlu AI agents** | Agents that work together as one personal secretary, and the core of a private on-premise AI platform for Bangla and English workplaces. | On-premise LLM, role-based access, audit trail |
@@ -45,4 +45,4 @@ CSCMP professional certificates (LinkedIn Learning): Inventory Management, Procu
 
 ## Try it
 
-The portfolio has a small order quantity and reorder point calculator: [open the Inventory Lab](https://noob397-038.github.io/#lab).
+The portfolio has a small order quantity and reorder point calculator: [open the Inventory Lab](https://noob397-038.github.io/Hasibul_Alam_Siam/#lab).
