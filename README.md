@@ -45,4 +45,4 @@ CSCMP professional certificates (LinkedIn Learning): Inventory Management, Procu
 
 ## Try it
 
-The portfolio has two small tools, an order quantity and reorder point calculator and a container and freight calculator: [open the Supply Chain Lab](https://noob397-038.github.io/Hasibul_Alam_Siam/#lab).
+The portfolio has two small tools, an order quantity and reorder point calculator and a container and freight calculator: [open the Supply Chain Lab](https://noob397-038.github.io/Hasibul_Alam_Siam/#lab). Each also has a full standalone version: [Inventory Planner](https://noob397-038.github.io/Inventory-Planner/) and [Freight Planner](https://noob397-038.github.io/Freight-Planner/).
